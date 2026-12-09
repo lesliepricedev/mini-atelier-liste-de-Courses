@@ -6,6 +6,13 @@ const clearButton = document.querySelector(".clear-button");
 
 
 
+function finalCount() {
+    let updateCount = shoppingList.querySelectorAll("li").length;
+    itemCount.textContent = updateCount > 1 ? `${updateCount} articles` : `${updateCount} article`;
+}
+
+finalCount();
+
 itemForm.addEventListener("submit", (event) => {
     event.preventDefault();
     console.log(itemInput.value);
@@ -18,15 +25,16 @@ itemForm.addEventListener("submit", (event) => {
     shoppingList.appendChild(shoppingItem);
     itemInput.value = "";
 
-    let updateCount = shoppingList.querySelectorAll("li").length;
-    
-    itemCount.textContent =  updateCount > 1 ? `${updateCount} articles` : `${updateCount} article`;
+    finalCount();
+    // updateCount = shoppingList.querySelectorAll("li").length;
+
+    // itemCount.textContent = updateCount > 1 ? `${updateCount} articles` : `${updateCount} article`;
 });
 
 
 clearButton.addEventListener("click", () => {
     shoppingList.textContent = "";
-    itemCount.textContent = ` article`;
+   finalCount();
 });
 
 
